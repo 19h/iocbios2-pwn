@@ -1,0 +1,319 @@
+total trace lines: 199183
+event counts: {'pci_cfg_read': 20019, 'pci_cfg_write': 186, 'mc146818_rtc_ioport_write': 9, 'apm_io_write': 13, 'hpet_ram_read': 178704, 'hpet_timer_id_out_of_range': 252}
+
+--- selected non-hpet_ram_read lines from line 197900 onward ---
+197949: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+197968: pci_cfg_write i440FX 00:00.0 @0x48 <- 0x0
+197972: pci_cfg_write i440FX 00:00.0 @0x49 <- 0x0
+197978: pci_cfg_write i440FX 00:00.0 @0x4a <- 0x10
+197983: pci_cfg_write i440FX 00:00.0 @0x4b <- 0x0
+197986: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x100000
+198003: pci_cfg_write i440FX 00:00.0 @0x48 <- 0x0
+198008: pci_cfg_write i440FX 00:00.0 @0x49 <- 0x0
+198013: pci_cfg_write i440FX 00:00.0 @0x4a <- 0x0
+198017: pci_cfg_write i440FX 00:00.0 @0x4b <- 0x0
+198021: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198022: pci_cfg_read VGA 00:02.0 @0x10 -> 0xfd000008
+198041: pci_cfg_write VGA 00:02.0 @0x10 <- 0x0
+198046: pci_cfg_write VGA 00:02.0 @0x11 <- 0x0
+198050: pci_cfg_write VGA 00:02.0 @0x12 <- 0x0
+198054: pci_cfg_write VGA 00:02.0 @0x13 <- 0xf0
+198057: pci_cfg_read VGA 00:02.0 @0x10 -> 0xf0000008
+198058: pci_cfg_write VGA 00:02.0 @0x10 <- 0xfd000008
+198059: pci_cfg_read VGA 00:02.0 @0x10 -> 0xfd000008
+198060: pci_cfg_read empty 00:1e.0 @0x0 -> 0xffffffff
+198066: mc146818_rtc_ioport_write [0x3f] <- 0x5a
+198083: mc146818_rtc_ioport_write [0x3f] <- 0xa5
+198084: mc146818_rtc_ioport_write [0x3f] <- 0x00
+198085: mc146818_rtc_ioport_write [0x38] <- 0x5a
+198086: mc146818_rtc_ioport_write [0x38] <- 0xa5
+198087: mc146818_rtc_ioport_write [0x38] <- 0x00
+198133: hpet_timer_id_out_of_range timer id out of range: 0x3
+198135: hpet_timer_id_out_of_range timer id out of range: 0x3
+198137: hpet_timer_id_out_of_range timer id out of range: 0x3
+198139: hpet_timer_id_out_of_range timer id out of range: 0x3
+198141: hpet_timer_id_out_of_range timer id out of range: 0x4
+198143: hpet_timer_id_out_of_range timer id out of range: 0x4
+198145: hpet_timer_id_out_of_range timer id out of range: 0x4
+198147: hpet_timer_id_out_of_range timer id out of range: 0x4
+198149: hpet_timer_id_out_of_range timer id out of range: 0x5
+198151: hpet_timer_id_out_of_range timer id out of range: 0x5
+198153: hpet_timer_id_out_of_range timer id out of range: 0x5
+198155: hpet_timer_id_out_of_range timer id out of range: 0x5
+198157: hpet_timer_id_out_of_range timer id out of range: 0x6
+198159: hpet_timer_id_out_of_range timer id out of range: 0x6
+198161: hpet_timer_id_out_of_range timer id out of range: 0x6
+198163: hpet_timer_id_out_of_range timer id out of range: 0x6
+198165: hpet_timer_id_out_of_range timer id out of range: 0x7
+198167: hpet_timer_id_out_of_range timer id out of range: 0x7
+198169: hpet_timer_id_out_of_range timer id out of range: 0x7
+198171: hpet_timer_id_out_of_range timer id out of range: 0x7
+198173: hpet_timer_id_out_of_range timer id out of range: 0x8
+198175: hpet_timer_id_out_of_range timer id out of range: 0x8
+198177: hpet_timer_id_out_of_range timer id out of range: 0x8
+198179: hpet_timer_id_out_of_range timer id out of range: 0x8
+198181: hpet_timer_id_out_of_range timer id out of range: 0x9
+198183: hpet_timer_id_out_of_range timer id out of range: 0x9
+198185: hpet_timer_id_out_of_range timer id out of range: 0x9
+198187: hpet_timer_id_out_of_range timer id out of range: 0x9
+198189: hpet_timer_id_out_of_range timer id out of range: 0xa
+198191: hpet_timer_id_out_of_range timer id out of range: 0xa
+198193: hpet_timer_id_out_of_range timer id out of range: 0xa
+198195: hpet_timer_id_out_of_range timer id out of range: 0xa
+198197: hpet_timer_id_out_of_range timer id out of range: 0xb
+198199: hpet_timer_id_out_of_range timer id out of range: 0xb
+198201: hpet_timer_id_out_of_range timer id out of range: 0xb
+198203: hpet_timer_id_out_of_range timer id out of range: 0xb
+198205: hpet_timer_id_out_of_range timer id out of range: 0xc
+198207: hpet_timer_id_out_of_range timer id out of range: 0xc
+198209: hpet_timer_id_out_of_range timer id out of range: 0xc
+198211: hpet_timer_id_out_of_range timer id out of range: 0xc
+198213: hpet_timer_id_out_of_range timer id out of range: 0xd
+198215: hpet_timer_id_out_of_range timer id out of range: 0xd
+198217: hpet_timer_id_out_of_range timer id out of range: 0xd
+198219: hpet_timer_id_out_of_range timer id out of range: 0xd
+198221: hpet_timer_id_out_of_range timer id out of range: 0xe
+198223: hpet_timer_id_out_of_range timer id out of range: 0xe
+198225: hpet_timer_id_out_of_range timer id out of range: 0xe
+198227: hpet_timer_id_out_of_range timer id out of range: 0xe
+198229: hpet_timer_id_out_of_range timer id out of range: 0xf
+198231: hpet_timer_id_out_of_range timer id out of range: 0xf
+198233: hpet_timer_id_out_of_range timer id out of range: 0xf
+198235: hpet_timer_id_out_of_range timer id out of range: 0xf
+198237: hpet_timer_id_out_of_range timer id out of range: 0x10
+198239: hpet_timer_id_out_of_range timer id out of range: 0x10
+198241: hpet_timer_id_out_of_range timer id out of range: 0x10
+198243: hpet_timer_id_out_of_range timer id out of range: 0x10
+198245: hpet_timer_id_out_of_range timer id out of range: 0x11
+198247: hpet_timer_id_out_of_range timer id out of range: 0x11
+198249: hpet_timer_id_out_of_range timer id out of range: 0x11
+198251: hpet_timer_id_out_of_range timer id out of range: 0x11
+198253: hpet_timer_id_out_of_range timer id out of range: 0x12
+198255: hpet_timer_id_out_of_range timer id out of range: 0x12
+198257: hpet_timer_id_out_of_range timer id out of range: 0x12
+198259: hpet_timer_id_out_of_range timer id out of range: 0x12
+198261: hpet_timer_id_out_of_range timer id out of range: 0x13
+198263: hpet_timer_id_out_of_range timer id out of range: 0x13
+198265: hpet_timer_id_out_of_range timer id out of range: 0x13
+198267: hpet_timer_id_out_of_range timer id out of range: 0x13
+198269: hpet_timer_id_out_of_range timer id out of range: 0x14
+198271: hpet_timer_id_out_of_range timer id out of range: 0x14
+198273: hpet_timer_id_out_of_range timer id out of range: 0x14
+198275: hpet_timer_id_out_of_range timer id out of range: 0x14
+198277: hpet_timer_id_out_of_range timer id out of range: 0x15
+198279: hpet_timer_id_out_of_range timer id out of range: 0x15
+198281: hpet_timer_id_out_of_range timer id out of range: 0x15
+198283: hpet_timer_id_out_of_range timer id out of range: 0x15
+198285: hpet_timer_id_out_of_range timer id out of range: 0x16
+198287: hpet_timer_id_out_of_range timer id out of range: 0x16
+198289: hpet_timer_id_out_of_range timer id out of range: 0x16
+198291: hpet_timer_id_out_of_range timer id out of range: 0x16
+198293: hpet_timer_id_out_of_range timer id out of range: 0x17
+198295: hpet_timer_id_out_of_range timer id out of range: 0x17
+198297: hpet_timer_id_out_of_range timer id out of range: 0x17
+198299: hpet_timer_id_out_of_range timer id out of range: 0x17
+198347: hpet_timer_id_out_of_range timer id out of range: 0x3
+198349: hpet_timer_id_out_of_range timer id out of range: 0x3
+198351: hpet_timer_id_out_of_range timer id out of range: 0x3
+198353: hpet_timer_id_out_of_range timer id out of range: 0x3
+198355: hpet_timer_id_out_of_range timer id out of range: 0x4
+198357: hpet_timer_id_out_of_range timer id out of range: 0x4
+198359: hpet_timer_id_out_of_range timer id out of range: 0x4
+198361: hpet_timer_id_out_of_range timer id out of range: 0x4
+198363: hpet_timer_id_out_of_range timer id out of range: 0x5
+198365: hpet_timer_id_out_of_range timer id out of range: 0x5
+198367: hpet_timer_id_out_of_range timer id out of range: 0x5
+198369: hpet_timer_id_out_of_range timer id out of range: 0x5
+198371: hpet_timer_id_out_of_range timer id out of range: 0x6
+198373: hpet_timer_id_out_of_range timer id out of range: 0x6
+198375: hpet_timer_id_out_of_range timer id out of range: 0x6
+198377: hpet_timer_id_out_of_range timer id out of range: 0x6
+198379: hpet_timer_id_out_of_range timer id out of range: 0x7
+198381: hpet_timer_id_out_of_range timer id out of range: 0x7
+198383: hpet_timer_id_out_of_range timer id out of range: 0x7
+198385: hpet_timer_id_out_of_range timer id out of range: 0x7
+198387: hpet_timer_id_out_of_range timer id out of range: 0x8
+198389: hpet_timer_id_out_of_range timer id out of range: 0x8
+198391: hpet_timer_id_out_of_range timer id out of range: 0x8
+198393: hpet_timer_id_out_of_range timer id out of range: 0x8
+198395: hpet_timer_id_out_of_range timer id out of range: 0x9
+198397: hpet_timer_id_out_of_range timer id out of range: 0x9
+198399: hpet_timer_id_out_of_range timer id out of range: 0x9
+198401: hpet_timer_id_out_of_range timer id out of range: 0x9
+198403: hpet_timer_id_out_of_range timer id out of range: 0xa
+198405: hpet_timer_id_out_of_range timer id out of range: 0xa
+198407: hpet_timer_id_out_of_range timer id out of range: 0xa
+198409: hpet_timer_id_out_of_range timer id out of range: 0xa
+198411: hpet_timer_id_out_of_range timer id out of range: 0xb
+198413: hpet_timer_id_out_of_range timer id out of range: 0xb
+198415: hpet_timer_id_out_of_range timer id out of range: 0xb
+198417: hpet_timer_id_out_of_range timer id out of range: 0xb
+198419: hpet_timer_id_out_of_range timer id out of range: 0xc
+198421: hpet_timer_id_out_of_range timer id out of range: 0xc
+198423: hpet_timer_id_out_of_range timer id out of range: 0xc
+198425: hpet_timer_id_out_of_range timer id out of range: 0xc
+198427: hpet_timer_id_out_of_range timer id out of range: 0xd
+198429: hpet_timer_id_out_of_range timer id out of range: 0xd
+198431: hpet_timer_id_out_of_range timer id out of range: 0xd
+198433: hpet_timer_id_out_of_range timer id out of range: 0xd
+198435: hpet_timer_id_out_of_range timer id out of range: 0xe
+198437: hpet_timer_id_out_of_range timer id out of range: 0xe
+198439: hpet_timer_id_out_of_range timer id out of range: 0xe
+198441: hpet_timer_id_out_of_range timer id out of range: 0xe
+198443: hpet_timer_id_out_of_range timer id out of range: 0xf
+198445: hpet_timer_id_out_of_range timer id out of range: 0xf
+198447: hpet_timer_id_out_of_range timer id out of range: 0xf
+198449: hpet_timer_id_out_of_range timer id out of range: 0xf
+198451: hpet_timer_id_out_of_range timer id out of range: 0x10
+198453: hpet_timer_id_out_of_range timer id out of range: 0x10
+198455: hpet_timer_id_out_of_range timer id out of range: 0x10
+198457: hpet_timer_id_out_of_range timer id out of range: 0x10
+198459: hpet_timer_id_out_of_range timer id out of range: 0x11
+198461: hpet_timer_id_out_of_range timer id out of range: 0x11
+198463: hpet_timer_id_out_of_range timer id out of range: 0x11
+198465: hpet_timer_id_out_of_range timer id out of range: 0x11
+198467: hpet_timer_id_out_of_range timer id out of range: 0x12
+198469: hpet_timer_id_out_of_range timer id out of range: 0x12
+198471: hpet_timer_id_out_of_range timer id out of range: 0x12
+198473: hpet_timer_id_out_of_range timer id out of range: 0x12
+198475: hpet_timer_id_out_of_range timer id out of range: 0x13
+198477: hpet_timer_id_out_of_range timer id out of range: 0x13
+198479: hpet_timer_id_out_of_range timer id out of range: 0x13
+198481: hpet_timer_id_out_of_range timer id out of range: 0x13
+198483: hpet_timer_id_out_of_range timer id out of range: 0x14
+198485: hpet_timer_id_out_of_range timer id out of range: 0x14
+198487: hpet_timer_id_out_of_range timer id out of range: 0x14
+198489: hpet_timer_id_out_of_range timer id out of range: 0x14
+198491: hpet_timer_id_out_of_range timer id out of range: 0x15
+198493: hpet_timer_id_out_of_range timer id out of range: 0x15
+198495: hpet_timer_id_out_of_range timer id out of range: 0x15
+198497: hpet_timer_id_out_of_range timer id out of range: 0x15
+198499: hpet_timer_id_out_of_range timer id out of range: 0x16
+198501: hpet_timer_id_out_of_range timer id out of range: 0x16
+198503: hpet_timer_id_out_of_range timer id out of range: 0x16
+198505: hpet_timer_id_out_of_range timer id out of range: 0x16
+198507: hpet_timer_id_out_of_range timer id out of range: 0x17
+198509: hpet_timer_id_out_of_range timer id out of range: 0x17
+198511: hpet_timer_id_out_of_range timer id out of range: 0x17
+198513: hpet_timer_id_out_of_range timer id out of range: 0x17
+198561: hpet_timer_id_out_of_range timer id out of range: 0x3
+198563: hpet_timer_id_out_of_range timer id out of range: 0x3
+198565: hpet_timer_id_out_of_range timer id out of range: 0x3
+198567: hpet_timer_id_out_of_range timer id out of range: 0x3
+198569: hpet_timer_id_out_of_range timer id out of range: 0x4
+198571: hpet_timer_id_out_of_range timer id out of range: 0x4
+198573: hpet_timer_id_out_of_range timer id out of range: 0x4
+198575: hpet_timer_id_out_of_range timer id out of range: 0x4
+198577: hpet_timer_id_out_of_range timer id out of range: 0x5
+198579: hpet_timer_id_out_of_range timer id out of range: 0x5
+198581: hpet_timer_id_out_of_range timer id out of range: 0x5
+198583: hpet_timer_id_out_of_range timer id out of range: 0x5
+198585: hpet_timer_id_out_of_range timer id out of range: 0x6
+198587: hpet_timer_id_out_of_range timer id out of range: 0x6
+198589: hpet_timer_id_out_of_range timer id out of range: 0x6
+198591: hpet_timer_id_out_of_range timer id out of range: 0x6
+198593: hpet_timer_id_out_of_range timer id out of range: 0x7
+198595: hpet_timer_id_out_of_range timer id out of range: 0x7
+198597: hpet_timer_id_out_of_range timer id out of range: 0x7
+198599: hpet_timer_id_out_of_range timer id out of range: 0x7
+198601: hpet_timer_id_out_of_range timer id out of range: 0x8
+198603: hpet_timer_id_out_of_range timer id out of range: 0x8
+198605: hpet_timer_id_out_of_range timer id out of range: 0x8
+198607: hpet_timer_id_out_of_range timer id out of range: 0x8
+198609: hpet_timer_id_out_of_range timer id out of range: 0x9
+198611: hpet_timer_id_out_of_range timer id out of range: 0x9
+198613: hpet_timer_id_out_of_range timer id out of range: 0x9
+198615: hpet_timer_id_out_of_range timer id out of range: 0x9
+198617: hpet_timer_id_out_of_range timer id out of range: 0xa
+198619: hpet_timer_id_out_of_range timer id out of range: 0xa
+198621: hpet_timer_id_out_of_range timer id out of range: 0xa
+198623: hpet_timer_id_out_of_range timer id out of range: 0xa
+198625: hpet_timer_id_out_of_range timer id out of range: 0xb
+198627: hpet_timer_id_out_of_range timer id out of range: 0xb
+198629: hpet_timer_id_out_of_range timer id out of range: 0xb
+198631: hpet_timer_id_out_of_range timer id out of range: 0xb
+198633: hpet_timer_id_out_of_range timer id out of range: 0xc
+198635: hpet_timer_id_out_of_range timer id out of range: 0xc
+198637: hpet_timer_id_out_of_range timer id out of range: 0xc
+198639: hpet_timer_id_out_of_range timer id out of range: 0xc
+198641: hpet_timer_id_out_of_range timer id out of range: 0xd
+198643: hpet_timer_id_out_of_range timer id out of range: 0xd
+198645: hpet_timer_id_out_of_range timer id out of range: 0xd
+198647: hpet_timer_id_out_of_range timer id out of range: 0xd
+198649: hpet_timer_id_out_of_range timer id out of range: 0xe
+198651: hpet_timer_id_out_of_range timer id out of range: 0xe
+198653: hpet_timer_id_out_of_range timer id out of range: 0xe
+198655: hpet_timer_id_out_of_range timer id out of range: 0xe
+198657: hpet_timer_id_out_of_range timer id out of range: 0xf
+198659: hpet_timer_id_out_of_range timer id out of range: 0xf
+198661: hpet_timer_id_out_of_range timer id out of range: 0xf
+198663: hpet_timer_id_out_of_range timer id out of range: 0xf
+198665: hpet_timer_id_out_of_range timer id out of range: 0x10
+198667: hpet_timer_id_out_of_range timer id out of range: 0x10
+198669: hpet_timer_id_out_of_range timer id out of range: 0x10
+198671: hpet_timer_id_out_of_range timer id out of range: 0x10
+198673: hpet_timer_id_out_of_range timer id out of range: 0x11
+198675: hpet_timer_id_out_of_range timer id out of range: 0x11
+198677: hpet_timer_id_out_of_range timer id out of range: 0x11
+198679: hpet_timer_id_out_of_range timer id out of range: 0x11
+198681: hpet_timer_id_out_of_range timer id out of range: 0x12
+198683: hpet_timer_id_out_of_range timer id out of range: 0x12
+198685: hpet_timer_id_out_of_range timer id out of range: 0x12
+198687: hpet_timer_id_out_of_range timer id out of range: 0x12
+198689: hpet_timer_id_out_of_range timer id out of range: 0x13
+198691: hpet_timer_id_out_of_range timer id out of range: 0x13
+198693: hpet_timer_id_out_of_range timer id out of range: 0x13
+198695: hpet_timer_id_out_of_range timer id out of range: 0x13
+198697: hpet_timer_id_out_of_range timer id out of range: 0x14
+198699: hpet_timer_id_out_of_range timer id out of range: 0x14
+198701: hpet_timer_id_out_of_range timer id out of range: 0x14
+198703: hpet_timer_id_out_of_range timer id out of range: 0x14
+198705: hpet_timer_id_out_of_range timer id out of range: 0x15
+198707: hpet_timer_id_out_of_range timer id out of range: 0x15
+198709: hpet_timer_id_out_of_range timer id out of range: 0x15
+198711: hpet_timer_id_out_of_range timer id out of range: 0x15
+198713: hpet_timer_id_out_of_range timer id out of range: 0x16
+198715: hpet_timer_id_out_of_range timer id out of range: 0x16
+198717: hpet_timer_id_out_of_range timer id out of range: 0x16
+198719: hpet_timer_id_out_of_range timer id out of range: 0x16
+198721: hpet_timer_id_out_of_range timer id out of range: 0x17
+198723: hpet_timer_id_out_of_range timer id out of range: 0x17
+198725: hpet_timer_id_out_of_range timer id out of range: 0x17
+198727: hpet_timer_id_out_of_range timer id out of range: 0x17
+198730: pci_cfg_read i440FX 00:00.0 @0x0 -> 0x12378086
+198731: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198732: pci_cfg_read i440FX 00:00.0 @0x4c -> 0x0
+198733: pci_cfg_read i440FX 00:00.0 @0x0 -> 0x12378086
+198734: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198735: pci_cfg_read i440FX 00:00.0 @0x4c -> 0x0
+198736: pci_cfg_read i440FX 00:00.0 @0x0 -> 0x12378086
+198737: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198738: pci_cfg_read i440FX 00:00.0 @0x4c -> 0x0
+198739: pci_cfg_read i440FX 00:00.0 @0x0 -> 0x12378086
+198740: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198741: pci_cfg_read i440FX 00:00.0 @0x4c -> 0x0
+198755: pci_cfg_read i440FX 00:00.0 @0x0 -> 0x12378086
+198756: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198757: pci_cfg_read i440FX 00:00.0 @0x4c -> 0x0
+198758: pci_cfg_read i440FX 00:00.0 @0x0 -> 0x12378086
+198759: pci_cfg_read i440FX 00:00.0 @0x48 -> 0x0
+198760: pci_cfg_read i440FX 00:00.0 @0x4c -> 0x0
+198761: pci_cfg_read VGA 00:02.0 @0x10 -> 0xfd000008
+198762: pci_cfg_write VGA 00:02.0 @0x10 <- 0x0
+198763: pci_cfg_write VGA 00:02.0 @0x11 <- 0x0
+198764: pci_cfg_write VGA 00:02.0 @0x12 <- 0x0
+198765: pci_cfg_write VGA 00:02.0 @0x13 <- 0xf0
+198766: pci_cfg_read VGA 00:02.0 @0x10 -> 0xf0000008
+198767: pci_cfg_write VGA 00:02.0 @0x10 <- 0x8
+198768: pci_cfg_write VGA 00:02.0 @0x11 <- 0x0
+198769: pci_cfg_write VGA 00:02.0 @0x12 <- 0x0
+198770: pci_cfg_write VGA 00:02.0 @0x13 <- 0xfd
+198771: pci_cfg_write VGA 00:02.0 @0x10 <- 0xfd000008
+198772: pci_cfg_read VGA 00:02.0 @0x10 -> 0xfd000008
+198827: apm_io_write write addr=0x0 val=0x00
+198885: apm_io_write write addr=0x0 val=0x01
+198960: apm_io_write write addr=0x0 val=0x02
+
+--- hpet_ram_read offsets in our 0x2460 window (198080-198730): 128 unique ---
+first 20: [('0xf0', 12), ('0x0', 3), ('0x8', 3), ('0x10', 3), ('0x18', 3), ('0x20', 3), ('0x28', 3), ('0x30', 3), ('0x38', 3), ('0x40', 3), ('0x48', 3), ('0x50', 3), ('0x58', 3), ('0x60', 3), ('0x68', 3), ('0x70', 3), ('0x78', 3), ('0x80', 3), ('0x88', 3), ('0x90', 3)]
+last 20: [('0x360', 3), ('0x368', 3), ('0x370', 3), ('0x378', 3), ('0x380', 3), ('0x388', 3), ('0x390', 3), ('0x398', 3), ('0x3a0', 3), ('0x3a8', 3), ('0x3b0', 3), ('0x3b8', 3), ('0x3c0', 3), ('0x3c8', 3), ('0x3d0', 3), ('0x3d8', 3), ('0x3e0', 3), ('0x3e8', 3), ('0x3f0', 3), ('0x3f8', 3)]

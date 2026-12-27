@@ -1,0 +1,65 @@
+=== T1: 0x89FF2464 success reports Information = attacker data length Ebx (not 4) ===
+outlen=4 status=0x0 info=0x100
+Windows completion would memmove 0x100 bytes into a 4-byte (probed) user buffer: overrun=0xfc
+first 16 of those bytes (SystemBuffer[0:16]): 00000000000100004242424242424242
+free logs (tag mismatch, Tag=0): [('ExFreePoolWithTag', 12884902176, 0), ('ExFreePoolWithTag', 12884901888, 0)]
+
+=== T2: 0x89FF245C OutputBufferLength unchecked; OutLen=7/InLen=7 -> Info=8 ===
+outlen=7 status=0x0 info=0x8 sysalloc=7
+completion-copied 8 bytes = 0000000011000099 (last byte is stale slack prefilled 0x99; user overrun 1 byte)
+  outlen=0 -> status=0x0 info=0x8 (Windows sets IRP_INPUT_OPERATION only if outlen!=0)
+  outlen=1 -> status=0x0 info=0x8 (Windows sets IRP_INPUT_OPERATION only if outlen!=0)
+  outlen=4 -> status=0x0 info=0x8 (Windows sets IRP_INPUT_OPERATION only if outlen!=0)
+  outlen=7 -> status=0x0 info=0x8 (Windows sets IRP_INPUT_OPERATION only if outlen!=0)
+
+=== T3: 0x89FF248C OutputBufferLength unchecked (OutLen=3) ===
+outlen=3 status=0x0 info=0x4; completion copies 0000d0fe (overrun 1)
+
+=== T4: 0x89FF2018 cached path also overflows the 0xC00 MmMapIoSpace mapping ===
+set_phys status=0x0 info=0x4 devext[0x1b8:0x1c0]=0100000000000f00
+0x2018 status=0x0 info=0x2000 map_log=[(983040, 3072, 0, 12884902016), ('unmap', 12884902016, 3072)]
+bytes written past 0xC00 mapping: 5120 / 5120
+
+=== T5: 0x89FF2440 DPC writes uninitialized stack to MSR when RDMSR faults ===
+status=0x0 info=0x4 logs=[('IocReadMsr', 336, 140668770973352, None, 3221225473), ('IocWriteMsr', 336, 14757395258967641292)]
+IocWriteMsr value = 0xcccccccccccccccc (uninitialized stack 0xCC...)
+
+=== T6: 0x89FF2444 disallowed MSR still read; error status overwritten ===
+status=0x0 info=0x818 IocReadMsr=[3735928559, 336]
+
+=== T7: allocation-failure leaks / bogus NTSTATUS 0xE ===
+0x2484 fail=1 status=0xc0000017 info=0x0 alloc/free=[('ExAllocatePoolWithTag_FAILED', 0, 120, 1380535635), ('ExAllocatePoolWithTag', 0, 8, 1380535635, 12884901888)]
+0x2484 fail=2 status=0xc0000017 info=0x0 alloc/free=[('ExAllocatePoolWithTag', 0, 120, 1380535635, 12884901888), ('ExAllocatePoolWithTag_FAILED', 0, 8, 1380535635)]
+0x89ff2454 fail=1 status=0xe (NT_SUCCESS=True) info=0x0 alloc/free=[('ExAllocatePoolWithTag_FAILED', 0, 16, 1465011529)]
+0x89ff2454 fail=2 status=0xe (NT_SUCCESS=True) info=0x0 alloc/free=[('ExAllocatePoolWithTag', 0, 16, 1465011529, 12884901888), ('ExAllocatePoolWithTag_FAILED', 0, 20, 1465011533)]
+0x89ff2464 fail=1 status=0xe (NT_SUCCESS=True) info=0x0 alloc/free=[('ExAllocatePoolWithTag_FAILED', 0, 16, 1465011529)]
+0x89ff2464 fail=2 status=0xe (NT_SUCCESS=True) info=0x0 alloc/free=[('ExAllocatePoolWithTag', 0, 16, 1465011529, 12884901888), ('ExAllocatePoolWithTag_FAILED', 0, 20, 1465011533)]
+
+=== T8: 0x89FF2420 fault leak is deterministic LUID 0x15, not random stack ===
+status=0x0 info=0x8 out=1500000000000000
+
+=== T9: 0x89FF2454 selector matrix vs 0x89FF2450 ===
+sel  0: 0x2454 status=0xc0000022 maps=0 | 0x2450 status=0x0 maps=2
+sel  1: 0x2454 status=0xc0000022 maps=0 | 0x2450 status=0x0 maps=2
+sel  2: 0x2454 status=0xc0000022 maps=0 | 0x2450 status=0x0 maps=2
+sel  3: 0x2454 status=0x0 maps=2 | 0x2450 status=0x0 maps=2
+sel  4: 0x2454 status=0x0 maps=2 | 0x2450 status=0x0 maps=2
+sel  5: 0x2454 status=0x0 maps=2 | 0x2450 status=0x0 maps=2
+sel  6: 0x2454 status=0xc0000022 maps=0 | 0x2450 status=0x0 maps=2
+sel  7: 0x2454 status=0xc0000022 maps=0 | 0x2450 status=0x0 maps=2
+sel  8: 0x2454 status=0xc0000022 maps=0 | 0x2450 status=0x0 maps=2
+sel  9: 0x2454 status=0x0 maps=2 | 0x2450 status=0x0 maps=2
+sel 10: 0x2454 status=0x0 maps=2 | 0x2450 status=0x0 maps=2
+sel 11: 0x2454 status=0x0 maps=2 | 0x2450 status=0x0 maps=2
+
+=== T10: 0x89FF244C HalGet failure ignored; 0x2450/0x2454 fallback base ===
+0x244C HalGet fail status=0x0 info=0x8 out=01000000cccccccc (emulator has no nt zero-fill; 19041 zero-fills tail [4..8))
+0x2450 HalGet fail sel0 len=0x1234 status=0x0 info=0x1234 map=[(223338322248, 4660, 1, 12884901888), ('unmap', 12884901888, 4660)]
+0x2454 HalGet fail sel3 size=0x1234 status=0x0 info=0x4 map=[(223338322320, 4660, 1, 12884911232), ('unmap', 12884911232, 4660)]
+
+=== T11: 0x89FF2464 valid selector set (HPET table) ===
+sel 0xfed00010 status=0x0 maps=[(4275044368, 8, 1, 12884901952)]
+sel 0xfed01010 status=0x0 maps=[(4275048464, 8, 1, 12884901952)]
+sel 0xfed02010 status=0x0 maps=[(4275052560, 8, 1, 12884901952)]
+sel 0xfed03010 status=0x0 maps=[(4275056656, 8, 1, 12884901952)]
+sel 0xfed00000 status=0xc0000022 maps=[]

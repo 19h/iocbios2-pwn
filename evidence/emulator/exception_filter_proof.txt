@@ -1,0 +1,17 @@
+=== 1. Real filter bodies on ExceptionCode ===
+  IocFilterExceptionCodeOne_3482 0x140003482: 0xc0000005->0, 0xc0000001->0, 0x1->1, 0x0->0
+  IocFilterExceptionCodeOne_349F 0x14000349f: 0xc0000005->0, 0xc0000001->0, 0x1->1, 0x0->0
+  IocFilterExceptionCodeOne_34BC 0x1400034bc: 0xc0000005->0, 0xc0000001->0, 0x1->1, 0x0->0
+
+=== 2. 0x2420: real RDMSR #GP -> filter=1 handler -> 0x15 leak ===
+  trapped at RDMSR rip=0x1400013e9 rcx=0x606 rsp=0x7ff0001ff6f0
+  after resume@handler: status=0x0 info=0x8 out=1500000000000000
+  at call IocReadMsrToBuffer: rsp=0x7ff0001ff740 [rsp]=0x15 [rbp-0x80]=0x15
+
+=== 3. Broken filter on memcpy_s fault in IocWriteMappedPhysical ===
+  ExceptionCode=0xc0000005: filter_ret=0 handler_ran=False rax=0x0 unmaps 0->0 ret_after_call=0x1400011ab
+  ExceptionCode=0x1: filter_ret=1 handler_ran=True rax=0xc0000003 unmaps 0->1 ret_after_call=0x1400011ab
+
+=== 4. IocReadMsr constant-filter handler: direct test ===
+  trapped at RIP=0x1400013e9; value before=0xdeadbeefcafebabe
+  handler ran -> rax=0xc0000001 value after=0xdeadbeefcafebabe

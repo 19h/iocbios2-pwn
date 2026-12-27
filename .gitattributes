@@ -1,0 +1,21 @@
+* text=auto eol=lf
+
+*.cmd text eol=crlf
+*.pem text eol=lf
+*.md text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+
+*.exe binary
+*.sys binary
+*.iso binary
+*.raw binary
+*.i64 binary
+*.png binary
+*.cer binary
+*.log binary
+# Preserve evidence logs byte-for-byte (CRLF logs have checksums quoted in docs).
+*.txt binary
+*.TXT binary

@@ -1,0 +1,45 @@
+        1 file(s) copied.
+        1 file(s) copied.
+cert file X:\ioc\testcert.cer len=794
+AddEncodedCertificate(TrustedPublisher flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedRoot flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedPublisher flags=10000) ok=0 err=2147942405
+AddEncodedCertificate(TrustedRoot flags=10000) ok=0 err=2147942405
+CreateService(PhysHelper) svc=00000227FE4C33E0 err=0
+StartService ok=1 err=0
+state=4 win32exit=0 svcexit=0
+=== prtest4 0x2450/0x2460 length sweep ===
+cfg48=0x0000000000000000 base=0x0 sel0 PA=0x5948 sel2 PA=0x5918
+0x2450 sel0 size=0x1000 ok=1 err=0 ret=4096 first=00000000
+0x2450 sel0 size=0x1001 ok=1 err=0 ret=4097 first=00000000
+0x2450 sel0 size=0x2000 ok=1 err=0 ret=8192 first=00000000
+0x2450 sel0 size=0x3000 ok=1 err=0 ret=12288 first=00000000
+0x2450 sel0 size=0x4000 ok=1 err=0 ret=16384 first=00000000
+0x2450 sel0 size=0x8000 ok=1 err=0 ret=32768 first=00000000
+0x2450 sel0 size=0x10000 ok=1 err=0 ret=65536 first=00000000
+0x2450 sel0 size=0x20000 ok=1 err=0 ret=131072 first=00000000
+0x2450 sel0 size=0x40000 ok=1 err=0 ret=262144 first=00000000
+0x2450 sel0 size=0x80000 ok=1 err=0 ret=524288 first=00000000
+0x2450 sel0 size=0x100000 ok=1 err=0 ret=1048576 first=00000000
+0x2450 sel0 size=0x180000 ok=1 err=0 ret=1572864 first=00000000
+0x2450 sel0 size=0x200000 ok=0 err=31 ret=3735928559 first=00000000
+0x2450 sel0 size=0x400000 ok=0 err=31 ret=3735928559 first=00000000
+0x2450 sel0 size=0x800000 ok=0 err=31 ret=3735928559 first=00000000
+0x2450 sel0 size=0x1000000 ok=0 err=31 ret=3735928559 first=00000000
+0x2460 sel=FED00000 size=0x1000 ok=1 err=0 ret=4096 first=01a28680
+0x2460 sel=FED00000 size=0x1001 ok=1 err=0 ret=4097 first=01a28680
+0x2460 sel=FED00000 size=0x2000 ok=1 err=0 ret=8192 first=01a28680
+0x2460 sel=FED00000 size=0x3000 ok=1 err=0 ret=12288 first=01a28680
+0x2460 sel=FED00000 size=0x4000 ok=1 err=0 ret=16384 first=01a28680
+0x2460 sel=FED00000 size=0x8000 ok=1 err=0 ret=32768 first=01a28680
+0x2460 sel=FED00000 size=0x10000 ok=1 err=0 ret=65536 first=01a28680
+0x2460 sel=FED00000 size=0x20000 ok=1 err=0 ret=131072 first=01a28680
+0x2460 sel=FED00000 size=0x40000 ok=1 err=0 ret=262144 first=01a28680
+0x2460 sel=FED00000 size=0x80000 ok=1 err=0 ret=524288 first=01a28680
+0x2460 sel=FED00000 size=0x100000 ok=1 err=0 ret=1048576 first=01a28680
+0x2460 sel=FED00000 size=0x180000 ok=1 err=0 ret=1572864 first=01a28680
+0x2460 sel=FED00000 size=0x200000 ok=1 err=0 ret=2097152 first=01a28680
+0x2460 sel=FED00000 size=0x400000 ok=1 err=0 ret=4194304 first=01a28680
+0x2460 sel=FED00000 size=0x800000 ok=1 err=0 ret=8388608 first=01a28680
+0x2460 sel=FED00000 size=0x1000000 ok=1 err=0 ret=16777216 first=01a28680
+=== prtest4 done ===

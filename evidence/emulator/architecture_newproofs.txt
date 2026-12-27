@@ -1,0 +1,94 @@
+### newproofs.py
+=== P1: 0x2018 cached path is WRITE-then-read-back ===
+0x248C status=0x0 info=0x4 devext[0x1b8:0x1c0]=0100000000001000
+0x2018 status=0x0 info=0x10 out=101112131415161718191a1b1c1d1e1f (equals payload: True)
+map_log: [(1048576, 3072, 0, 12884902016), ('unmap', 12884902016, 3072)]
+memcpy_s: [('memcpy_s', 12884902016, 16, 8858386438, 16), ('memcpy_s', 8858386432, 16, 12884902016, 16), ('memcpy_s', 12884905088, 16, 8858386432, 16)]
+
+=== P2: 0x201C cached write + OUT side-effect request layout ===
+0x201C status=0x0 info=0x4 map_log=[(2097152, 3072, 0, 12884902016), ('unmap', 12884902016, 3072)]
+mapped bytes after write: deadbeefcafebabe1122334455667788
+IocWriteIoPort logs / memcpy: [('memcpy_s', 12884902016, 16, 8858386438, 16)]
+
+=== P3: 0x2444 arbitrary MSR read on 2 CPUs, 4 indices, LSTAR+GS_BASE not allow-listed ===
+status=0x0 info=0x818 completedmask@+0x10=0x3
+  slot0 idx=0xc0000082 cpu0 @+0x18 = 0xffff00c000008255
+  slot0 idx=0xc0000082 cpu1 @+0x20 = 0xffff00c000008255
+  slot1 idx=0xc0000101 cpu0 @+0x58 = 0x0000000000000000
+  slot1 idx=0xc0000101 cpu1 @+0x60 = 0x0000000000000000
+  slot2 idx=0xc0000083 cpu0 @+0x98 = 0x0000000000000000
+  slot2 idx=0xc0000083 cpu1 @+0xa0 = 0x0000000000000000
+  slot3 idx=0x000001a0 cpu0 @+0xd8 = 0x0000000000000000
+  slot3 idx=0x000001a0 cpu1 @+0xe0 = 0x0000000000000000
+IocReadMsr calls: [('0xc0000082',), ('0xc0000101',), ('0xc0000083',), ('0x1a0',), ('0xc0000082',), ('0xc0000101',), ('0xc0000083',), ('0x1a0',)]
+
+=== P4: 0x2424 allowlist enforced: LSTAR write denied, allowed 0x1A0 write done ===
+LSTAR 0x2424: status=0xc0000022 info=0x0 out= write_msr=[]
+0x1A0 0x2424: status=0x0 info=0x4 write_msr=[('IocWriteMsr', 416, 4702111234474983745)]
+
+=== P5: 0x2440 broadcast on 2 CPUs with mask ===
+status=0x0 info=0x4 writes=[('IocWriteMsr', 416, 8738)]
+
+=== P6: 0x245C ExNotifyCallback trigger + 1-byte tail leak ===
+status=0x0 info=0x8 out=00000000110000cc
+logs: []
+
+### newproofs2b.py
+=== P6b: 0x245C ExNotifyCallback when CallbackObject non-NULL (init first) ===
+status=0x0 info=0x8 out=00000000110000cc logs=[('ExNotifyCallback', 16045690984503050240, 1, 0)]
+
+=== P9: 0x2454 selector offsets; bug: sel 0,1,2,6,7,8 fail ===
+  sel= 0 status=0xc0000022 info=0x0 NO WRITE
+  sel= 1 status=0xc0000022 info=0x0 NO WRITE
+  sel= 2 status=0xc0000022 info=0x0 NO WRITE
+  sel= 3 status=0x0 info=0x4 PA=0x4c4b4a5990 off=0x5990 mapped=a8a7a6a5a4a3a2a1
+  sel= 4 status=0x0 info=0x4 PA=0x4c4b4a59a4 off=0x59a4 mapped=a8a7a6a5a4a3a2a1
+  sel= 5 status=0x0 info=0x4 PA=0x4c4b4a59a0 off=0x59a0 mapped=a8a7a6a5a4a3a2a1
+  sel= 6 status=0xc0000022 info=0x0 NO WRITE
+  sel= 7 status=0xc0000022 info=0x0 NO WRITE
+  sel= 8 status=0xc0000022 info=0x0 NO WRITE
+  sel= 9 status=0x0 info=0x4 PA=0x4c4b4a5994 off=0x5994 mapped=a8a7a6a5a4a3a2a1
+  sel=10 status=0x0 info=0x4 PA=0x4c4b4a5da4 off=0x5da4 mapped=a8a7a6a5a4a3a2a1
+  sel=11 status=0x0 info=0x4 PA=0x4c4b4a5da0 off=0x5da0 mapped=a8a7a6a5a4a3a2a1
+arbitrary-base write sel3 -> PA=0x123456d990 (expected 0x123456d990) status=0x0 mapped=0000adde000000b0
+
+=== P10: 0x2458 cfg-write slot semantics (sel0 fails; sel1-4) ===
+  sel=0 status=0xc0000022 info=0x0 calls=[]
+  sel=1 status=0x0 info=0x4 calls=[('HalSetBusDataByOffset', 0, 10, 216, 8, '8877665544332211')]
+  sel=2 status=0x0 info=0x4 calls=[('HalSetBusDataByOffset', 0, 10, 232, 8, '8877665544332211')]
+  sel=3 status=0x0 info=0x4 calls=[('HalSetBusDataByOffset', 0, 30, 216, 8, '8877665544332211')]
+  sel=4 status=0x0 info=0x4 calls=[('HalSetBusDataByOffset', 0, 30, 232, 8, '8877665544332211')]
+  MSR0x300.byte1=0x07 bus check: [('HalSetBusDataByOffset', 7, 10, 216, 8, '0807060504030201')]
+
+=== P11: 0x2460/0x2464 fixed physical tables (HPET) ===
+  0x2460 sel=0xfed00000 status=0x0 info=0x8 PA=4275044352 out=4141414141414141
+  0x2460 sel=0xfed00010 status=0x0 info=0x8 PA=4275044368 out=4141414141414141
+  0x2460 sel=0xfed000f0 status=0x0 info=0x8 PA=4275044592 out=4141414141414141
+  0x2460 sel=0xfed01000 status=0x0 info=0x8 PA=4275048448 out=4141414141414141
+  0x2460 sel=0xfed030f0 status=0x0 info=0x8 PA=4275056880 out=4141414141414141
+  0x2460 sel=0xfed00040 status=0xc0000022 info=0x0 PA=None out=
+  0x2460 sel=0xfed00004 status=0xc0000022 info=0x0 PA=None out=
+  0x2464 sel=0xfed00010 status=0x0 info=0x8 PA=4275044368 bytes=8877665544332211
+  0x2464 sel=0xfed01010 status=0x0 info=0x8 PA=4275048464 bytes=8877665544332211
+  0x2464 sel=0xfed02010 status=0x0 info=0x8 PA=4275052560 bytes=8877665544332211
+  0x2464 sel=0xfed03010 status=0x0 info=0x8 PA=4275056656 bytes=8877665544332211
+  0x2464 sel=0xfed00020 status=0xc0000022 info=0x0 PA=None bytes=
+
+=== P12: 0x2484/0x2488 arbitrary-size stale pool read (Information=outlen) ===
+  ioctl=0x89ff2484 status=0x0 info=0x400 ncopy=0x400 first8=5100000000000000 stale_cc_from23=1001/1001
+  ioctl=0x89ff2488 status=0x0 info=0x400 ncopy=0x400 first8=51000000e9005100 stale_cc_from23=1001/1001
+
+=== P13: 0x2018 OOB 6 bytes leaks guard; 0x201C mapping overflow count ===
+0x2018 inlen7 outlen0x20 out tail: cccc999999999999 guard6: 999999999999
+
+### newproofs3.py
+=== P14: patch driver .rdata allowlist entry (VA 0x1400041a0) to unlock LSTAR WRMSR ===
+allowlist first dwords: ['0x10', '0x35', '0x8b', '0xce']
+after patch 0x2424 LSTAR: status=0x0 info=0x4 writes=[('IocWriteMsr', 3221225602, 16045481050594279424)]
+restored allowlist 0x2424 LSTAR: status=0xc0000022 writes=[]
+
+### newproofs4.py
+=== P15: 0x2460 chosen outlen=0x108, size=0x120 -> overflow 0x18 past 0x108 SystemBuffer ===
+status=0x0 info=0x120 ncopy=0x108
+guard past 0x108 first 0x20: 414141414141414141414141414141414141414141414141cccccccccccccccc
+changed guard bytes: 24 first offsets: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

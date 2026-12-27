@@ -1,0 +1,96 @@
+=== FILTERS: exception-code comparison ===
+filter 0x140003482 ExceptionCode=0xc0000005 -> 0
+filter 0x140003482 ExceptionCode=0x1 -> 1
+filter 0x14000349f ExceptionCode=0xc0000005 -> 0
+filter 0x14000349f ExceptionCode=0x1 -> 1
+filter 0x1400034bc ExceptionCode=0xc0000005 -> 0
+filter 0x1400034bc ExceptionCode=0x1 -> 1
+
+=== RACE: Unknown1B8 flip during contig allocation ===
+{'status': '0x0', 'info': '0x20', 'out': '4141414141414141414141414141414141414141414141414141414141414141', 'ncopy': '0x20', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x26'}
+map_log: [('contig', 32, 32, 12884902016), ('unmap', 12884902016, 3072)]
+logs (tail): [('SeSinglePrivilegeCheck', 21, 1), ('ExAllocatePoolWithTag', 0, 120, 1380535635, 12884901888), ('concurrent_set_phys_flag',), ('memcpy_s', 12884902016, 32, 8858386438, 32), ('KeInsertQueueDpc', 12884901936, 5368721456, 12884901888, 0), ('memcpy_s', 8858386432, 32, 12884902016, 32), ('ExFreePoolWithTag', 12884901888, 1380535635), ('ExAllocatePoolWithTag', 1, 32, 1380012866, 12884902048), ('memcpy_s', 12884902048, 32, 8858386432, 32), ('IofCompleteRequest', 8858370048, 0)]
+cleanup used MmUnmapIoSpace on contiguous allocation: True
+
+=== 0x2448 uninitialized tail (system buffer prefill 0xCC) ===
+out[0:32]: 00000000000000000000000044332211cccccccccccccccccccccccccccccccc
+non-0xCC bytes from off 16: 0 / 1016
+
+=== 0x2484 uninitialized tail (system buffer prefill 0xCC) ===
+out[0:48]: 0000000000000000000000000000000000000000000000cccccccccccccccccccccccccccccccccccccccccccccccccc
+non-0xCC from off 23: 0 / 4073
+last logs: [('SeSinglePrivilegeCheck', 21, 1), ('ExAllocatePoolWithTag', 0, 120, 1380535635, 12884901888), ('ExAllocatePoolWithTag', 0, 8, 1380535635, 12884902016), ('KeInsertQueueDpc', 12884901936, 5368714288, 12884901888, 0), ('memcpy_s', 8858386432, 8, 12884902016, 8), ('ExFreePoolWithTag', 12884902016, 1380535635), ('ExFreePoolWithTag', 12884901888, 1380535635), ('IofCompleteRequest', 8858370048, 0)]
+
+=== 0x2488 uninitialized tail (system buffer prefill 0xCC) ===
+out[0:48]: 0000000080000000000000000000000000000000000000cccccccccccccccccccccccccccccccccccccccccccccccccc
+non-0xCC from off 23: 0 / 4073
+last logs: [('SeSinglePrivilegeCheck', 21, 1), ('ExAllocatePoolWithTag', 0, 120, 1464421715, 12884901888), ('KeInsertQueueDpc', 12884901936, 5368714448, 12884901888, 0), ('ExFreePoolWithTag', 12884901888, 1464421715), ('IofCompleteRequest', 8858370048, 0)]
+
+=== 0x245C 1-byte tail ===
+{'status': '0x0', 'info': '0x8', 'out': '00000000110000cc', 'ncopy': '0x8', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x8'}
+out: 00000000110000cc
+
+=== 0x2018 6-byte OOB read (guard bytes 0x99) ===
+{'status': '0x0', 'info': '0x20', 'out': '5acccccccccccccccccccccccccccccccccccccccccccccccccc999999999999', 'ncopy': '0x20', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x20'}
+out: 5acccccccccccccccccccccccccccccccccccccccccccccccccc999999999999
+memcpy_s logs: [('memcpy_s', 12884902016, 32, 8858386438, 32), ('memcpy_s', 8858386432, 32, 12884902016, 32), ('memcpy_s', 12884902048, 32, 8858386432, 32)]
+map log: [('contig', 32, 32, 12884902016)]
+
+=== 0x248C/0x201C OOB past 0xC00 mapping ===
+set_phys: 0x0 0x4 devext flag: 0100000000000f00
+{'status': '0x0', 'info': '0x4', 'out': '00000000', 'ncopy': '0x4', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x2007'}
+memcpy_s logs: [('memcpy_s', 12884902016, 8192, 8858386438, 8192)]
+map log: [(983040, 3072, 0, 12884902016), ('unmap', 12884902016, 3072)]
+mapping beyond 0xC00 first 32: 4141414141414141414141414141414141414141414141414141414141414141
+written beyond 0xC00: 5120 / 5120
+
+=== 0x2460 pool overflow (8-byte alloc, size=0x400) ===
+{'status': '0x0', 'info': '0x400', 'out': '0100000000000000', 'ncopy': '0x8', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x8'}
+alloc=8; guard[0:32]= efbeadde00000000414141414141414141414141414141414141414141414141
+changed bytes after alloc: 1016 / 4096
+map log: [(4275044352, 1024, 1, 12884901888), ('unmap', 12884901888, 1024)]
+
+=== 0x2464 HPET write ===
+{'status': '0x0', 'info': '0x8', 'out': '00000000', 'ncopy': '0x4', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x10'}
+map log: [(4275044368, 8, 1, 12884901952), ('unmap', 12884901952, 8)]
+mapped hpet buffer after write: 88776655443322110000000000000000
+
+=== 0x2444 MSR allow-list bypass ===
+bitmask@0x10: 0x1
+slot0 cpu0 @+0x18 = 0x1111000000000082
+slot1 cpu0 @+0x218 = 0x111100000000beef
+slot2 cpu0 @+0x418 = 0x0000000000000000
+slot3 cpu0 @+0x618 = 0x111100000000001b
+IocReadMsr logs: [('IocReadMsr', 3221225602, 8858386456, 1229764173248856194, 0), ('IocReadMsr', 3735928559, 8858386968, 1229764173248904943, 0), ('IocReadMsr', 27, 8858387992, 1229764173248856091, 0)]
+
+=== 0x2420 faulting RDMSR stack leak ===
+{'status': '0x0', 'info': '0x8', 'out': '1500000000000000', 'ncopy': '0x8', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0xc'}
+out: 1500000000000000
+IocReadMsr logs: [('IocReadMsr', 1542, 140668770973504, None, 3221225473)]
+
+=== 0x2424 unfiltered write to 0x150 (mask=~0) ===
+{'status': '0x0', 'info': '0x4', 'out': '00000000', 'ncopy': '0x4', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x14'}
+IocReadMsr/IocWriteMsr logs: [('IocReadMsr', 336, 140668770973504, 1229764173248856400, 0), ('IocWriteMsr', 336, 16045690984503098046)]
+
+=== 0x2464 second-allocation failure: status 0xE, first allocation leaked ===
+{'status': '0xe', 'info': '0x0', 'out': '', 'ncopy': '0x0', 'ret': '0xe', 'sysbuf': '0x210004000', 'sysalloc': '0x10'}
+logs: [('SeSinglePrivilegeCheck', 21, 1), ('ExAllocatePoolWithTag', 0, 16, 1465011529, 12884901888), ('memcpy_s', 12884901888, 16, 8858386432, 16), ('ExAllocatePoolWithTag_FAILED', 0, 20, 1465011533), ('IofCompleteRequest', 8858370048, 0)]
+
+=== PCI config / ECAM paths (0x244C, 0x2458, 0x2450, 0x2454) ===
+{'status': '0x0', 'info': '0x8', 'out': '48494a4b4c4d4e4f', 'ncopy': '0x8', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x8'}
+  0x244C out: 48494a4b4c4d4e4f
+  logs: [('SeSinglePrivilegeCheck', 21, 1), ('HalGetBusDataByOffset', 0, 0, 72, 8, '48494a4b4c4d4e4f'), ('IofCompleteRequest', 8858370048, 0)]
+{'status': '0x0', 'info': '0x4', 'out': '00000000', 'ncopy': '0x4', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0xc'}
+  logs: [('SeSinglePrivilegeCheck', 21, 1), ('IocReadMsr', 768, 140668770973504, 1229764173248856832, 0), ('HalSetBusDataByOffset', 3, 10, 216, 8, '1122334455667788'), ('IofCompleteRequest', 8858370048, 0)]
+{'status': '0x0', 'info': '0x8', 'out': '5a5a5a5a5a5a5a5a', 'ncopy': '0x8', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x8'}
+  out: 5a5a5a5a5a5a5a5a
+  map_log: [(327680678216, 8, 1, 12884901888), ('unmap', 12884901888, 8)]
+  logs: [('SeSinglePrivilegeCheck', 21, 1), ('HalGetBusDataByOffset', 0, 0, 72, 8, '48494a4b4c4d4e4f'), ('memcpy_s', 140668770973576, 8, 8858386432, 8), ('memcpy_s', 8858386432, 8, 12884901888, 8), ('IofCompleteRequest', 8858370048, 0)]
+{'status': '0x0', 'info': '0x4', 'out': '00000000', 'ncopy': '0x4', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x10'}
+  map_log: [(327680678288, 8, 1, 12884901984), ('unmap', 12884901984, 8)]
+  logs: [('SeSinglePrivilegeCheck', 21, 1), ('ExAllocatePoolWithTag', 0, 16, 1465011529, 12884901920), ('memcpy_s', 12884901920, 16, 8858386432, 16), ('ExAllocatePoolWithTag', 0, 20, 1465011533, 12884901952), ('HalGetBusDataByOffset', 0, 0, 72, 8, '48494a4b4c4d4e4f'), ('memcpy_s', 140668770973560, 8, 8858386432, 8), ('memcpy_s', 12884901964, 8, 12884901928, 8), ('memcpy_s', 12884901984, 8, 12884901964, 8), ('ExFreePoolWithTag', 12884901952, 0), ('ExFreePoolWithTag', 12884901920, 0), ('IofCompleteRequest', 8858370048, 0)]
+  bytes written at mapped physical target: a8a7a6a5a4a3a2a1
+
+=== 0x242C physical-address echo leak ===
+{'status': '0x0', 'info': '0x8', 'out': '0050341200000000', 'ncopy': '0x8', 'ret': '0x0', 'sysbuf': '0x210004000', 'sysalloc': '0x8'}
+  last_echo EAX/EBX: 0x12345000 0x0

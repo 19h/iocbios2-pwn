@@ -1,0 +1,14 @@
+# Local scratch and generated build output
+.work/
+build/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,38 @@
+        1 file(s) copied.
+        1 file(s) copied.
+cert file X:\ioc\testcert.cer len=794
+AddEncodedCertificate(TrustedPublisher flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedRoot flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedPublisher flags=10000) ok=0 err=2147942405
+AddEncodedCertificate(TrustedRoot flags=10000) ok=0 err=2147942405
+CreateService(PhysHelper) svc=0000018EC50E33E0 err=0
+StartService ok=1 err=0
+state=4 win32exit=0 svcexit=0
+=== fw_poc: iocbios2 firmware/SMM proof on QEMU q35 ===
+SeAudit enabled=1 SeSystemEnvironment enabled=1
+CreateFile(\\.\iocbios2) failed err=2; installing driver
+CreateService(iocbios2) svc=0000026DBB6BEAD0 err=0
+StartService(iocbios2) ok=1 err=0
+QueryServiceStatus state=4 win32exit=0
+host bridge 0:0.0 cfg 0x48 (MCHBAR) initial = 0x0000000000000000
+  candidate ECAM 0xb0000000 -> bytes 8680c029...
+ECAM base = 0xb0000000
+host bridge 0x9D SMRAM=0x0a 0x9E ESMRAMC=0x38
+PCH LPC 0:31.0 PMBASE(@0x40)=0x00000601
+PCH LPC 0:31.0 cfg 0xDC=0x00000000
+phys 0xA0000 before D_OPEN: aa7312ffaa7312ffaa7312ffaa7312ff
+phys 0xA8000 before D_OPEN: aa7312ffaa7312ffaa7312ffaa7312ff
+SMRAMC after write 0x4A = 0x4a
+SMRAM 0xA0000 after D_OPEN: 100093c0ffffffff000000000000000008009bc0ffffffff0000000000000000
+SMRAM codeentry 0xA8000 (orig): 8cc8ea6ed000f000
+SMRAM marker 0xB0000 before SMI = 0x00
+SMRAM stub at 0xA9000: b800b08ec026c6060000428cc8ea6ed000f000
+SMRAM codeentry 0xA8000 (patched): ea000000a900f000
+SMRAMC closed = 0x0a
+triggering APM SMI: OUT 0xB2 <- 0x00
+SMI returned
+SMRAM marker 0xB0000 after SMI = 0x42 (expected 0x42)
+RESULT: SMM code execution from patched SMRAM = PASS
+restored original SMM codeentry
+host bridge 0x48 restored to 0x0000000000000000
+=== fw_poc done ===

@@ -1,0 +1,52 @@
+PASS T01   IOCTL surface = exactly these 22 codes (all reject 0/0 with STATUS_BUFFER_TOO_SMALL; unknown -> STATUS_NOT_IMPLEMENTED)
+       22/22 returned 0xC0000023; unknown 0x89FF2000 returned 0xC0000002
+PASS T02   0x89FF2004 is unprivileged and returns 0x06050104 with outlen>=4
+       out4 status=0x0 info=0x4 value=0x06050104 priv_calls=[]; out3 status=0xc0000023
+PASS T03   Gate: all 21 non-2004 IOCTLs require SeAudit (LUID 0x15) OR SeSystemEnvironment (0x16); 0x2004 is ungated; deny -> STATUS_PRIVILEGE_NOT_HELD 0xC0000061
+       21/21 gated codes returned 0xC0000061 under deny with calls [(0x15,1),(0x16,1)]; 0x2004 succeeded with no check; with grant the first check short-circuits: calls=[(21, 1)]; sample=0x245C out(8) status=0x0
+PASS T04   Minimum input/output length checks (48 boundary dispatches across all 22 codes)
+       All boundary cases match the static dispatcher conditions; 0x245C and 0x248C notably have no output-length lower bound.
+PASS T05a  46-entry MSR allow-list enforced by 0x2420 (all 46 accepted, sampled disallowed -> 0xC0000022/Info=0)
+       All 46 allowed indices accepted; 6 disallowed indices rejected with 0xC0000022 and Information=0.
+PASS T05b  0x2424/0x2440 enforce the same allow-list; they only skip the 0x150 OC-mailbox check (0x2430 rejects 0x150 bad command); 0x2440 honors input ProcessorMask and 28-byte layout
+       0x2430 rejects 0x150/badcmd (0xC0000022); 0x2424 and 0x2440 accept and write; disallowed index 0xDEADBEEF rejected by both; 0x2440 wrote to 2 CPUs with full 64-bit OrMask 0x1122334455667788; 0x2430 wrote 0x1a0.
+PASS T06   0x2444 reads up to 4 disallowed MSR indices and returns success/0x818 despite the allow-list verdict; CompletedMask at +0x10, slot values at +0x18/+0x218/+0x418/+0x618
+       status=0 info=0x818; reads=['0xc0000082', '0xdeadbeef', '0x10']; mask=0x1; values={'0x18': '0x1111000000000082', '0x218': '0x111100000000beef', '0x418': '0x0', '0x618': '0x1111000000000010'}; all-disallowed also status=0 info=0x818 with 4 reads
+PASS T07   Uninitialized tail sizes: 0x2448 Info=0x408 (1016-byte tail for mask=0; 1008 for mask=1), 0x2484/0x2488 Info=0x1000 (4073 bytes from off 23), 0x245C Info=8 (1 byte at offset 7 for in7/out8)
+       All prefill (0xCC) tail counts confirmed. 0x245C returns input 7 bytes + stale byte 7; driver writes no output. 0x2448 with mask=1 writes CompletedMask and CPU0 CPUID (tail 1008).
+PASS T08   0x2018 6-byte SystemBuffer over-read with inlen=7, outlen=size=0x20; guard bytes 0x99 appear in output bytes 26..31
+       status=0 info=0x20 out=5acccccccccccccccccccccccccccccccccccccccccccccccccc999999999999
+PASS T09   0x2018 with cached PA: maps 0xC00 at cached 32-bit PA, memcpy writes input payload into the mapping BEFORE copying it to output (write-then-read; destructive on RAM); size>0xC00 overflows the 0xC00 mapping
+       a) mapped 0xFED00010 was overwritten with 0x1122334455667788 and returned unchanged; b) size 0x2000 memcpy_s(dst=0xC00 mapping, n=0x2000) confirmed; the driver then allocates CacheBuffer at mapping+0xC00 which overwrote the overflow bytes in the fake heap (harness artifact) but the 0x2000-byte copy into a 0xC00 mapping is confirmed.
+PASS T10   0x201C with cached PA: MmMapIoSpace(cached32, 0xC00, MmNonCached), memcpy payload, info=4; also OUTs byte Request[5] to port Request[4] (8-bit port); size>0xC00 writes 5120 bytes past mapping; PA is zero-extended 32-bit (<4GB)
+       payload written; OUT side effect=[(128, 1, 0)]; cached PA 0xFFFFFFFF mapped as 0xFFFFFFFF; 5120/5120 bytes beyond 0xC00 written with 0x41.
+PASS T11   0x2460 selector must be one of 12 HPET MMIO addresses (else 0xC0000022); input high dword = size; output len 8 but memcpy_s copies size bytes FROM MmMapIoSpace(HPET) into 8-byte system buffer (1016 bytes past for size=0x400)
+       selector 0xFED00004 -> 0xC0000022/Info=0; valid 0xFED00000 size=0x400 -> status=0 info=0x400, map=(4275044352, 1024, 1, 12884901888), memcpy_s src=mapping addr count=0x400, guard changed 1016, out=0100000000000000
+PASS T12   0x2464 direct HPET write: selector one of 4 addresses (0xFED00010/1010/2010/3010), inlen >= max(size-1,0)+9; writes size bytes via MmMapIoSpace; second pool allocation failure -> NTSTATUS 0xE, Info=0, first pool allocation leaked
+       valid 0xFED00010 size8 wrote data to mapping and Info=8; invalid selector 0xFED00014 -> 0xC0000022; fail_alloc_count=2 -> status=0xE info=0, alloc16 then alloc20 FAILED, no ExFreePoolWithTag.
+PASS T13   0x2454: only selectors 3,4,5,9,10,11 reach IocWritePhysicalRange and return success; selectors 0,1,2,6,7,8 return 0xC0000022/Info=0 without any physical write (control-flow fallthrough bug); second-alloc failure also leaks first alloc (NTSTATUS 0xE)
+       writing selectors {3,4,5,9,10,11} mapped base+0x5990/0x59A4/0x59A0/0x5994/0x5DA4/0x5DA0 (base 0x4c4b4a0000) and wrote data; non-writing selectors {0,1,2,6,7,8} -> 0xC0000022/Info=0; sel12 -> 0xC0000022; second-alloc failure -> 0xE with first alloc leaked.
+PASS T14   0x2450 selector offsets 0..11 match; base=(qword at PCI 0:0.0 off 0x48)&0x7FFFFF8000; length from input+4; physical address is not arbitrary; HalGetBusData failure is undetected and input qword becomes the base
+       12/12 selectors + sel12 error confirmed; HalGet failure: input qword 0x800000000 & mask + 0x5948 = 0x800005948 mapped with status 0.
+PASS T15   0x244C/0x2458 PCI cfg selectors: 0x244C sel0=0:0.0 off0x48, sel1..4=bus=MSR0x300.byte1, dev 0x0A/0x1E, off 0xD8/0xE8; 0x2458 sel1..4 same (no sel0: returns 0xC0000022/Info=0); HalGetBusData failure is ignored -> success + stale 8-byte buffer
+       selectors and slots/offsets confirmed; 0x2458 sel0 rejected; 0x244C HalGet failure returned status 0 info 8 with stale CC bytes; 0x2458 HalSet failure still status 0.
+PASS T16   0x2420 faulting allowed RDMSR: IocReadMsrToBuffer ignores the read error and copies its uninitialized stack local; dispatcher returns success + Info=8 (stale stack bytes)
+       forced fault on MSR 0x606 -> status=0 info=8 out=stale; normal read returns the MSR value.
+PASS T17   0x242C returns DeviceExtension+0x188/+0x18C, which are populated from MmGetPhysicalAddress() of the 0x2018/0x201C transfer buffer (not the 0x248C cached address at +0x1BC): after 0x248C alone it returns 0; after 0x2018 it returns the temp buffer PA
+       after 0x248C only: out=0000000000000000; after 0x2018: EAX=0x12345000 (emulator MmGetPhysicalAddress hook), EBX=0. Report wording "last cached physical address" is imprecise.
+PASS T18   Unknown1B8[0] flip race (0x248C during MmAllocateContiguousMemory) causes cleanup to call MmUnmapIoSpace(contig_ptr, 0xC00) instead of MmFreeContiguousMemory; confirmed for both 0x2018 and 0x201C
+       2018: contig ('contig', 32, 32, 12884902016), unmap ('unmap', 12884902016, 3072); 201C: contig ('contig', 32, 32, 12884902016), unmap ('unmap', 12884902016, 3072)
+PASS T19   Peer bug: 0x2440 RMW path uses uninitialized stack Value when RDMSR faults (writes garbage); 0x2424 initializes its read local to 0 and writes OrMask instead
+       2440 fault write value=0xcccccccccccccccc (expected OrMask 0x1111222233334444 if initialized; got arbitrary stack); 2424 fault write value=0x1111222233334444
+PASS T20   Dynamic OUT instructions: 0x2484/0x2488 emit one OUT byte (value=input[6]) to full 16-bit port input[4:6]; 0x2018/0x201C also emit a side-effect OUT (port=input[4] 8-bit, value=input[5])
+       0x2484/0x2488 OUT to port 0x1234 value 0x52; 0x2018/0x201C OUT to port 0xE9 value 0x12.
+PASS T21   0x248C: inlen>=4, Info=4 even with outlen=0 (no output-length check); sets Extension+0x1B8=1 and stores 32-bit PA at +0x1BC (zero-extended later; <4GB only)
+       outlen=0: status=0 info=4; DeviceExtension+0x1B8..=0100000078563412
+PASS T22   0x2484/0x2488 execute no IN instruction (only OUT); "port read" naming is misleading
+       no x86 IN instruction observed on either path
+PASS T23   0x2018 with size=0 returns success but Information=0 and copies 0 bytes (refutes peer ioport-weaponize claim that it copies OutputBufferLength bytes from the 0xC00 mapping; 0x2018 output size is Request->size, not OutputBufferLength)
+       status=0 info=0 ncopy=0; memcpy_s logs=[('memcpy_s', 12884902016, 0, 8858386438, 0), ('memcpy_s', 8858386432, 0, 12884902016, 0), ('memcpy_s', 12884905088, 0, 8858386432, 0)]
+PASS T24   Allocation-failure/info edge cases: 0x2484 leaks the other pool block when either of its two allocations fails (0xC0000017/Info=0); 0x2488 alloc failure is masked as status=0/Info=OutputBufferLength; 0x2464 returns Info=size even when OutLen=4
+       0x2484 fail2/fail1 leak first/second block, no free; 0x2488 fail -> status=0 Info=0x1000; 0x2464 size=16 outlen=4 -> status=0 Info=0x10.
+
+25/25 PASS; results -> /Users/int/Downloads/PredatorSense_Acer_V3.00.3062_W11x64/extracted/PredatorSense_I_msi/msiextract/Intel/Intel(R) Extreme Tuning Utility/Drivers/IocDriver/64bit/ioc_vuln_poc/weaponization/verifier/emu_results.json

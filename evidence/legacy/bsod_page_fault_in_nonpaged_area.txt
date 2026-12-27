@@ -1,0 +1,8 @@
+e
+
+e
+
+Your device ran into a problem and needs to restart. You can restart.
+For more information about this issue and possible fixes, visit https://www.windows.com/stopcode
+
+Stop code: PAGE FAULT IN NONPAGED AREA

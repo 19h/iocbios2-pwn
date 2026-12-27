@@ -1,0 +1,17 @@
+=== iocbios2 port-I/O path emulator proof ===
+binary has exactly 3 OUT instructions and 0 IN instructions (see disassembly notes).
+[2484_valid_port_CF9_val_06] status=0x0 info=0x8 out=0600000000000000 n_out=1 outs=[('0xcf9', 1, '0x6', '0x140001091')] sysbuf0_16=06000000000000000000000000000000
+[2488_valid_port_CF9_val_06] status=0x0 info=0x4 out=06000000 n_out=1 outs=[('0xcf9', 1, '0x6', '0x140001091')] sysbuf0_16=06000000f90c06000000000000000000
+[2484_port_FFFF_val_AA] status=0x0 info=0x8 out=aa00000000000000 n_out=1 outs=[('0xffff', 1, '0xaa', '0x140001091')] 
+[2484_port_0000_val_00] status=0x0 info=0x8 out=0000000000000000 n_out=1 outs=[('0x0', 1, '0x0', '0x140001091')] 
+[2484_cmd_dword_0x11223341] status=0x0 info=0x8 out=4133221100000000 n_out=1 outs=[('0xe9', 1, '0x41', '0x140001091')] expected out=4133221100000000
+[2488_cmd_dword_0x55667743] status=0x0 info=0x4 out=43776655 n_out=1 outs=[('0xe9', 1, '0x43', '0x140001091')] expected out=43776655
+[sizecheck_89ff2484_in22_out8] status=0xc0000023 info=0x0 out= n_out=0 outs=[] 
+[sizecheck_89ff2484_in23_out7] status=0xc0000023 info=0x0 out= n_out=0 outs=[] 
+[sizecheck_89ff2488_in22_out4] status=0xc0000023 info=0x0 out= n_out=0 outs=[] 
+[sizecheck_89ff2488_in23_out3] status=0xc0000023 info=0x0 out= n_out=0 outs=[] 
+[2484_outlen_0x40_stale_tail] status=0x0 info=0x40 out=5a00000000000000000000000000000000000000000000cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc n_out=1 outs=[('0x80', 1, '0x5a', '0x140001091')] non-0xCC bytes from 23: 0/41
+   out64: 5a00000000000000000000000000000000000000000000cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+[2018_alt_out_port_0x70_val_0x38] status=0x0 info=0x8 out=4142434445464748 n_out=1 outs=[('0x70', 1, '0x38', '0x14000101a')] maps=[(983040, 3072, 0, 12884902016), ('unmap', 12884902016, 3072)]
+[201C_alt_out_port_0x71_val_0x5A] status=0x0 info=0x4 out=00000000 n_out=1 outs=[('0x71', 1, '0x5a', '0x14000101a')] maps=[(983040, 3072, 0, 12884902016), ('unmap', 12884902016, 3072)]
+ALL ASSERTIONS PASSED

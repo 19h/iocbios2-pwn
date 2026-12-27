@@ -1,0 +1,73 @@
+        1 file(s) copied.
+        1 file(s) copied.
+cert file X:\ioc\testcert.cer len=794
+AddEncodedCertificate(TrustedPublisher flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedRoot flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedPublisher flags=10000) ok=0 err=2147942405
+AddEncodedCertificate(TrustedRoot flags=10000) ok=0 err=2147942405
+CreateService(PhysHelper) svc=0000025D273F3980 err=0
+StartService ok=1 err=0
+state=4 win32exit=0 svcexit=0
+        1 file(s) copied.
+cert file X:\ioc\testcert.cer len=794
+AddEncodedCertificate(TrustedPublisher flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedRoot flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedPublisher flags=10000) ok=0 err=2147942405
+AddEncodedCertificate(TrustedRoot flags=10000) ok=0 err=2147942405
+CreateService(PortHelper) svc=000002B157DD3720 err=0
+StartService ok=1 err=0
+state=4 win32exit=0 svcexit=0
+        1 file(s) copied.
+=== RUN ioc_exp.exe === 
+=== ioc_trace run ===
+install iocbios2...
+CreateService(iocbios2) svc=00000136EA01E020 err=0
+StartService(iocbios2) ok=1 err=0
+state=4 exit=0
+PortHelper=00000000000000D8 err=0
+PhysHelper=00000000000000DC
+version=0x06050104 ret=0x4
+REGS: CR0=0x0000000080050031 CR2=0x00007ffbc8240d50 CR3=0x0000000028ada000 CR4=0x0000000000350ef8 UMIP=1 LA57=0
+REGS: IDT=0xfffff8038305d000 lim=0xfff GDT=0xfffff8038305ffb0 lim=0x57
+REGS: LSTAR=0xfffff8037f7b1c80 STAR=0x0023001000000000 EFER=0x0000000000000d01 GS=0xfffff8037ee6d000 KGS=0x0000001822f55000 TSC_AUX=0x0
+REGS: computed nt_base=LSTAR-0x3aec80 = 0xfffff8037f403000
+KPCR@GS=0xfffff8037ee6d000: [0x00]=0xfffff8038305ffb0 [0x38]=0xfffff8038305d000
+KPCR bytes: b0 ff 05 83 03 f8 ff ff 00 e0 05 83 03 f8 ff ff 08 cf 1f 23 18 00 00 00 00 d0 e6 7e 03 f8 ff ff 80 d1 e6 7e 03 f8 ff ff 70 d8 e6 7e 03 f8 ff ff 00 50 f5 22 18 00 00 00 00 d0 05 83 03 f8 ff ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+KERNEL RVAs from nt=0xfffff8037f403000:
+  KiBootProcessorIdt ptr (nt+0xd2ca60) = 0xffffdd07c162d000
+  KiBootProcessorIdtSize (nt+0xc50b44) = 0x0
+  HalDispatchTable+8 (nt+0xc00ac0) = 0xfffff8037fa987f0
+  KeServiceDescriptorTable (nt+0xe018c0) = 0xfffff8037f4bc7d0 0x0000000000000000
+  KiServiceTableShadow (nt+0xcfba40) = 0xfffff8037f4bc7d0
+  PsInitialSystemProcess (nt+0xcfb420) = 0xffff9d864d05d040
+0x2444 snapshot ret=0x818 completed=0x0000000000000003
+  0x2444 idx=0xc0000082 cpu0=0xfffff8037f7b1c80 cpu1=0xfffff8037f7b1c80
+  0x2444 idx=0xc0000081 cpu0=0x0023001000000000 cpu1=0x0023001000000000
+  0x2444 idx=0xc0000080 cpu0=0x0000000000000d01 cpu1=0x0000000000000d01
+  0x2444 idx=0xc0000101 cpu0=0xfffff8037ee6d000 cpu1=0xffffb400e4ba8000
+E9 markers 01234 sent via 0x2488
+PCI 00:00.0@48 orig=00000000 write=0x00100000 rb=00100000
+PCI 00:00.0@48 restored rb=00000000
+PCI 00:02.0@10 orig=fd000008 write=0xF0000000 rb=f0000008
+PCI 00:02.0@10 restored rb=fd000008
+0x2458 slot3 write status=00000000 ret=0x4
+CMOS[3f] orig=00 via2488(5A)=5a via2484(A5)=a5
+CMOS[38] orig=00 via2488(5A)=5a via2484(A5)=a5
+0x2460 HPET len=0x400 ret=0x400 nz=33 nff=8 [0..8]=01a2868080969800 [0x400..0x408]=
+0x2460 HPET len=0x1000 ret=0x1000 nz=34 nff=8 [0..8]=01a2868080969800 [0x400..0x408]=0000000000000000
+0x2460 HPET len=0x2000 ret=0x2000 nz=34 nff=8 [0..8]=01a2868080969800 [0x400..0x408]=0000000000000000
+0x2450 sel3 target=0x5990 orig16=00000000000000000000000000000000
+0x2454 sel3 write ok=1 err=122 ret=0x4 status=0x00000000
+0x2450 sel3 after=c0c1c2c3c4c5c6c7c8c9cacbcccdcecf
+PhysHelper after=c0c1c2c3c4c5c6c7c8c9cacbcccdcecf
+0x2450 sel3 restored=00000000000000000000000000000000
+hybrid CF8(ph outl)+CFC(ioc bytes) VGA BAR0 orig=fd000008 write=0xF0000000 rb=f0000008
+restored VGA BAR0=fd000008
+HPET counter 0xFED000F0 before=9cd81bda03000000
+0x248C(FED000F0)+0x201C write ok
+HPET counter after=b8c021da03000000
+MSR 0x10 orig=0x0000000000000000 write(0x2424 ok=1 err=122) target=0x0000000100000000 after=0x0000000000000000 QPC delta=25600
+PIC mask orig 21=ff A1=ff; after 0x2488 write FF -> 21=ff A1=ff
+PIC mask restored 21=ff A1=ff
+APM 0xB2 writes via 0x2488: 0x00,0x01,0x02
+APM writes survived; about to test ACPI S5 poweroff via port 0x604

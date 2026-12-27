@@ -1,0 +1,84 @@
+        1 file(s) copied.
+        1 file(s) copied.
+cert file X:\ioc\testcert.cer len=794
+AddEncodedCertificate(TrustedPublisher flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedRoot flags=20000) ok=1 err=2148081668
+AddEncodedCertificate(TrustedPublisher flags=10000) ok=0 err=2147942405
+AddEncodedCertificate(TrustedRoot flags=10000) ok=0 err=2147942405
+CreateService(PhysHelper) svc=00000262502A39A0 err=0
+StartService ok=1 err=0
+state=4 win32exit=0 svcexit=0
+        1 file(s) copied.
+=== RUN ioc_exp.exe === 
+=== pcidma probe start ===
+  enable SeAuditPrivilege ok=1 err=0
+  enable SeSystemEnvironmentPrivilege ok=1 err=0
+open \\.\iocbios2 handle=FFFFFFFFFFFFFFFF err=2
+  CreateService(iocbios2) svc=00000222CC1FDFF0 err=0
+  StartService(iocbios2) ok=1 err=0
+open after install handle=00000000000000D4 err=0
+0x2004 version ok=1 out=06050104 info=4
+
+--- Section 1: fixed PCI config slots ---
+  0x244C sel=0 ok=1 info=0x8 out=0000000000000000
+  MCHBAR(qword cfg 0:0.0@0x48) = 0000000000000000
+  read MSR 0x300 ok=1 val=0000000000000000
+  write MSR 0x300=0 ok=1
+  readback MSR 0x300 ok=1 val=0000000000000000
+  0x244C sel=1 ok=1 info=0x8 out=0000000000000000
+  0x244C sel=2 ok=1 info=0x8 out=0000000000000000
+  0x244C sel=3 ok=1 info=0x8 out=0300000000000000
+  0x244C sel=4 ok=1 info=0x8 out=0400000000000000
+
+--- Section 2: 0x2458 8-byte config write at dev 0x0A@0xD8 ---
+  0x2458 sel=1 data=a1a2a3a4a5a6a7a8 ok=1 info=0x4 out=00000000
+  0x244C sel=1 ok=1 info=0x8 out=a8a7a6a5a4a3a2a1
+  0x2458 sel=3 data=1122334455667788 ok=1 info=0x4 out=00000000
+  0x244C sel=3 ok=1 info=0x8 out=0300000000000000
+
+--- Section 3: 0x2450/0x2454 with base=0 (reads phys 0x5918/0x5990) ---
+  0x2450 sel=2 len=16 ok=1
+  phys 0x5918 (16): 00000000000000000000000000000000
+  0x2454 sel=3 len=16 ok=1
+  phys 0x5990 readback (16): 909192939495969798999a9b9c9d9e9f
+
+--- Section 4: ECAM write to host 0:0.0@0x48 via 0x248C+0x201C -> rebase MCHBAR to 0x10000000 ---
+  phys_write_cached(0xB0000048, 0x10000001) ok=1
+  0x244C sel=0 ok=1 info=0x8 out=0100001000000000
+  expect 0100001000000000 (=0x10000001)
+  0x2450 sel=2 len=32 @base=0x10000000 (pa 0x10005918) ok=1
+  0x10005918 (32): 136ad7e85e5461f41a8b5020e8bf172f45cf5b357c112e4e7eb316c5060ef756
+  0x2454 sel=3 len=16 (pa 0x10005990) ok=1
+  0x10005990 readback (16): 303132333435363738393a3b3c3d3e3f
+
+--- Section 4b: 0x2450 / 0x2454 length sweep (base 0x10000000 and base 0) ---
+  base=10000000 len=001000 ok=1 info=001000 err=0 first=e8d76a13
+  base=10000000 len=002000 ok=1 info=002000 err=0 first=e8d76a13
+  base=10000000 len=004000 ok=1 info=004000 err=0 first=e8d76a13
+  base=10000000 len=008000 ok=1 info=008000 err=0 first=e8d76a13
+  base=10000000 len=010000 ok=1 info=010000 err=0 first=e8d76a13
+  base=10000000 len=020000 ok=1 info=020000 err=0 first=e8d76a13
+  base=10000000 len=040000 ok=1 info=040000 err=0 first=e8d76a13
+  base=10000000 len=080000 ok=1 info=080000 err=0 first=e8d76a13
+  base=10000000 len=100000 ok=1 info=100000 err=0 first=e8d76a13
+  base=00000000 len=001000 ok=1 info=001000 err=0 first=00000000
+  base=00000000 len=002000 ok=1 info=002000 err=0 first=00000000
+  base=00000000 len=004000 ok=1 info=004000 err=0 first=00000000
+  base=00000000 len=008000 ok=1 info=008000 err=0 first=00000000
+  base=00000000 len=010000 ok=1 info=010000 err=0 first=00000000
+  base=00000000 len=020000 ok=1 info=020000 err=0 first=00000000
+  base=00000000 len=040000 ok=1 info=040000 err=0 first=00000000
+  base=00000000 len=080000 ok=1 info=080000 err=0 first=00000000
+  base=00000000 len=100000 ok=0 info=000000 err=31 first=00000000
+  0x2454 sel=3 len=0x10000 ok=1 info=4 err=0 out=00000000
+  readback 0x10000 at 0x10005990 ok=1 info=10000 first=77777777
+
+--- Section 5: e1000 config via ECAM physical reads (0x2450) ---
+  read ecam 0xB0050000 ok=1 id=100e8086
+  command=00000107
+  BAR0=febc0000
+
+--- Section 6: scan physical RAM for a marker page (0x2450 arbitrary read) ---
+  user buffer VA=00000222CC140000 scan=00000222CC150000
+  0x2450 fail at 000f0000 err=31
+  marker scan found PA=00000000

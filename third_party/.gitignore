@@ -1,0 +1,6 @@
+# Keep the third-party/runtime binaries out of Git. The tracked files in this
+# folder are this .gitignore, README.md, and SHA256SUMS.
+*
+!.gitignore
+!README.md
+!SHA256SUMS
