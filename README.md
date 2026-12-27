@@ -189,7 +189,7 @@ That gives four useful things in one call:
   and PMU MSRs, hypervisor MSRs, and a per-CPU timing signal if slot 0 is set
   to the TSC MSR `0x10`.
 
-The exploit uses the first two in every chain. The live run derives
+The live suite uses the first two to anchor the chain. It derives
 `nt_base = 0xfffff80659602000` from LSTAR and checks it against CSTAR. The
 `KERNEL_GS_BASE` leak is enough to locate user-mode memory from kernel context,
 which matters if you are trying to find a user buffer's physical page without
